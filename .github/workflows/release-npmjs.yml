@@ -14,10 +14,10 @@ jobs:
             contents: read
             id-token: write # Required for OIDC
         steps:
-            - uses: actions/checkout@v5.0.0
+            - uses: actions/checkout@v7.0.1
               with:
                   persist-credentials: false
-            - uses: actions/setup-node@v5.0.0
+            - uses: actions/setup-node@v7.2.0
               with:
                   # Use a Node.js version with an NPM version that supports OIDC.
                   # OIDC is supported since NPM 11.5.1.

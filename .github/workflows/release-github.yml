@@ -15,10 +15,10 @@ jobs:
         permissions:
             contents: write
         steps:
-            - uses: actions/checkout@v5.0.0
+            - uses: actions/checkout@v7.0.1
               with:
                   persist-credentials: false
-            - uses: actions/setup-node@v5.0.0
+            - uses: actions/setup-node@v7.2.0
               with:
                   node-version-file: ".node-version"
             - name: Install dependencies amd build
@@ -30,7 +30,7 @@ jobs:
                   VERSION="${GITHUB_REF_NAME#v}"
                   sh scripts/print-changelog.sh "$VERSION" >| ${{ github.workspace }}/RELEASE_NOTES
             - name: Create GitHub Release
-              uses: softprops/action-gh-release@6da8fa9354ddfdc4aeace5fc48d7f679b5214090 #v2.4.1
+              uses: softprops/action-gh-release@1853d73993c8ca1b2c9c1a7fede39682d0ab5c2a #v2.5.3
               with:
                   body_path: ${{ github.workspace }}/RELEASE_NOTES
                   prerelease: true
