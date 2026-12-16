@@ -1,12 +1,28 @@
 {
-  "$schema": "https://biomejs.dev/schemas/2.4.4/schema.json",
+  "$schema": "https://biomejs.dev/schemas/2.6.11/schema.json",
   "root": true,
   "files": {
     "ignoreUnknown": true
   },
+  "vcs": {
+    "enabled": true,
+    "clientKind": "git",
+    "useIgnoreFile": true
+  },
   "formatter": {
     "indentStyle": "space",
     "indentWidth": 4
+  },
+  "javascript": {
+    "formatter": {
+      "semicolons": "asNeeded"
+    }
+  },
+  "json": {
+    "formatter": {
+      "expand": "always",
+      "indentWidth": 2
+    }
   },
   "linter": {
     "domains": {
@@ -17,21 +33,28 @@
     "rules": {
       "complexity": {
         "noImplicitCoercions": "on",
+        "noUnnecessaryTemplateExpression": "on",
         "noUselessCatchBinding": "on",
         "noUselessLoneBlockStatements": "on",
         "noUselessUndefined": "on",
         "noVoid": "on",
+        "noUselessReturn": "on",
+        "useArrayFind": "on",
+        "useArraySome": "on",
+        "useRegexpTest": "on",
         "useWhile": "on"
       },
       "nursery": {
         "useExhaustiveSwitchCases": "on",
-        "useExplicitType": "off"
+        "useExplicitType": "off",
+        "useRegexpExec": "on"
       },
       "performance": {
         "noDelete": "on"
       },
       "style": {
         "noDefaultExport": "on",
+        "noDoneCallback": "on",
         "noExportedImports": "on",
         "noImplicitBoolean": "on",
         "noInferrableTypes": "on",
@@ -50,6 +73,7 @@
         "useConsistentArrayType": "on",
         "useConsistentArrowReturn": "on",
         "useConsistentBuiltinInstantiation": "on",
+        "useConsistentMethodSignatures": "on",
         "useConsistentMemberAccessibility": "on",
         "useConsistentObjectDefinitions": "on",
         "useConst": "on",
@@ -97,12 +121,15 @@
         "useNumberNamespace": "on",
         "useNumericSeparators": "on",
         "useReadonlyClassProperties": "on",
+        "useReduceTypeParameter": "on",
         "useShorthandAssign": "on",
         "useSingleVarDeclarator": "on",
         "useThrowNewError": "on",
         "useThrowOnlyError": "on",
         "useTrimStartEnd": "on",
-        "useUnifiedTypeSignatures": "on"
+        "useUnifiedTypeSignatures": "on",
+        "useErrorCause": "off",
+        "useGlobalThis": "on"
       },
       "suspicious": {
         "noConsole": {
@@ -122,29 +149,21 @@
         "noEvolvingTypes": "on",
         "noExportsInTest": "on",
         "noImportCycles": "on",
+        "noLoopFunc": "on",
         "noUnassignedVariables": "on",
         "noUnusedExpressions": "on",
         "noUselessEscapeInString": "on",
         "noVar": "on",
         "useErrorMessage": "on",
-        "useNumberToFixedDigitsArgument": "on"
+        "useNumberToFixedDigitsArgument": "on",
+        "noForIn": "on",
+        "noParametersOnlyUsedInRecursion": "on",
+        "noProto": "on",
+        "useArraySortCompare": "on"
+      },
+      "correctness": {
+        "useJsonImportAttributes": "on"
       }
     }
-  },
-  "javascript": {
-    "formatter": {
-      "semicolons": "asNeeded"
-    }
-  },
-  "json": {
-    "formatter": {
-      "expand": "always",
-      "indentWidth": 2
-    }
-  },
-  "vcs": {
-    "enabled": true,
-    "clientKind": "git",
-    "useIgnoreFile": true
   }
 }

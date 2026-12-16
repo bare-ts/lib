@@ -139,7 +139,7 @@ interface Es2024ArrayBuffer extends ArrayBuffer {
      * @throws {TypeError} if the buffer is `detached` or is not `resizable`.
      * @throws {RangeError} if `newLength` is larger than `maxByteLength`.
      */
-    resize(newLength: number): void
+    readonly resize: (newLength: number) => void
 }
 
 interface Es2024SharedArrayBuffer extends SharedArrayBuffer {
@@ -150,7 +150,7 @@ interface Es2024SharedArrayBuffer extends SharedArrayBuffer {
      * @throws {RangeError} if `newLength` is larger than `maxByteLength`
      *                      or smaller than `byteLength`.
      */
-    grow(newLength: number): void
+    readonly grow: (newLength: number) => void
 }
 
 function isEs2024ArrayBufferLike(

@@ -8,7 +8,7 @@ New entries must be placed in a section entitled `Unreleased`.
 
 ## 0.7.0 (2026-01-26)
 
--   Fix  `writeUintSafe` and `writeIntSafe` by encoding too large numbers in a canonical way.
+-   Fix `writeUintSafe` and `writeIntSafe` by encoding too large numbers in a canonical way.
 
     Although the library provides assertions that reject valid inputs, it allows users to disable them.
     Even when assertions are disabled, the library must still provide valid encoded values.
@@ -156,9 +156,7 @@ New entries must be placed in a section entitled `Unreleased`.
 
     Assertions are now disabled by default.
     They are enabled under the following condition:
-
     -   The code is executed under _node_ with `NODE_ENV=development`
-
     -   The code is executed or bundled under [`development` condition](https://nodejs.org/api/packages.html#community-conditions-definitions).
 
     New assertions were added to improve error reporting on development.
@@ -166,7 +164,6 @@ New entries must be placed in a section entitled `Unreleased`.
 
     Because assertions can be disabled, we improved the code robustness:
     All uint/int writters truncate their input to ensure that the number of written bytes is bounded.
-
 
 ## 0.3.0 (2022-04-25)
 
@@ -283,11 +280,8 @@ New entries must be placed in a section entitled `Unreleased`.
 -   Add `ByteCursor` abstraction to read and write safely a buffer of bytes
 
 -   Add runtime configuration
-
     -   initial buffer length
-
     -   maximum buffer length
-
     -   thresholds (string length) for switching from custom to native UTF-8 decoding and encoding
 
 [keep-changelog]: https://keepachangelog.com/en/1.0.0/

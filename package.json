@@ -70,7 +70,7 @@
     "version": "sh ./scripts/version.sh"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.4.4",
+    "@biomejs/biome": "2.6.11",
     "@types/node": "22.18.13",
     "esbuild": "0.28.2",
     "typescript": "7.0.2"
