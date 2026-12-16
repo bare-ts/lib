@@ -121,7 +121,7 @@ function writeUtf8Js(bc: ByteCursor, s: string): void {
     let offset = bc.offset
     let i = 0
     while (i < s.length) {
-        const codePoint = s.codePointAt(i++) as number | 0 // i is a valid index
+        let codePoint = s.codePointAt(i++) as number | 0 // i is a valid index
         if (codePoint < 0x80) {
             bytes[offset++] = codePoint
         } else {
@@ -129,6 +129,12 @@ function writeUtf8Js(bc: ByteCursor, s: string): void {
                 bytes[offset++] = 0xc0 | (codePoint >> 6)
             } else {
                 if (codePoint < 0x1_00_00) {
+                    if (0xd8_00 <= codePoint && codePoint <= 0xdf_ff) {
+                        // Lone surrogate.
+                        // Match `TextEncoder.encode` behavior, replacing the
+                        // lone surrogate with the replacement character.
+                        codePoint = 0xff_fd
+                    }
                     bytes[offset++] = 0xe0 | (codePoint >> 12)
                 } else {
                     bytes[offset++] = 0xf0 | (codePoint >> 18)

@@ -290,4 +290,12 @@ test("writeString", () => {
             0xb8, 0x96, 0xe7, 0x95, 0x8c, 0xef, 0xbc, 0x81,
         ],
     )
+
+    bc = fromBytes()
+    writeString(bc, "\udc00\ud800")
+    assert.deepEqual(
+        toBytes(bc),
+        [/* byteLength */ 6, 239, 191, 189, 239, 191, 189],
+        "replace lone surrogate with the replacement character",
+    )
 })

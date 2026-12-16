@@ -6,11 +6,23 @@ This project adheres to [Semantic Versioning][semver].
 The format of this changelog is [a variant][lib9-versionning] of [Keep a Changelog][keep-changelog].
 New entries must be placed in a section entitled `Unreleased`.
 
+## Unreleased
+
+-   Fix `writeString` and `writeFixedString` by always replacing lone surrogates with the replacement character.
+
+    `writeString` and `writeFixedString` use two encoders depending on the string length.
+    Strings larger than 256 characters are encoded through `TextEncoder.encode`.
+    Smaller strings are encoded with our own encoder.
+
+    Our encoder didn't natch `TextEncoder.encode` when it encountered lone surrogates, also known as unpaired surrogate.
+    We now match the behavior of `TextEncoder.encode`, replacing lone surrogates with the replacement character.
+    This also ensures that any string that is successfully encoded can also be successfully decoded.
+
 ## 0.7.0 (2026-01-26)
 
 -   Fix `writeUintSafe` and `writeIntSafe` by encoding too large numbers in a canonical way.
 
-    Although the library provides assertions that reject valid inputs, it allows users to disable them.
+    Although the library provides assertions that reject invalid inputs, it allows users to disable them.
     Even when assertions are disabled, the library must still provide valid encoded values.
     Previously, `writeUintSafe` and `writeIntSafe` might output a non-canonical encoding for numbers that were too large.
     It now robustly handles invalid input numbers that are too large.
