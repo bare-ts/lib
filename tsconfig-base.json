@@ -8,6 +8,7 @@
     "target": "ES2022",
 
     "noEmit": true,
+    "disableDynamicImportExtensionRewriting": true,
     "erasableSyntaxOnly": true,
     "rewriteRelativeImportExtensions": true,
     "skipLibCheck": true,
